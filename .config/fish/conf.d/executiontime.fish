@@ -1,3 +1,8 @@
 function printtime --on-event fish_postexec
-	echo finished in $CMD_DURATION ms
+	set exit_status $status
+	if [ $exit_status != 0 ]
+		echo -e "finished in $CMD_DURATION ms \033[33mwith status $exit_status"
+	else
+		echo finished in $CMD_DURATION ms
+	end
 end
