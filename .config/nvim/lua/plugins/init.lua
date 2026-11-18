@@ -2,11 +2,7 @@ local packages = {
     {
         src = 'lukas-reineke/indent-blankline.nvim',
         name = 'ibl',
-        setup = function()
-            local ok, ibl = pcall(require, 'ibl')
-            if not ok then
-                return
-            end
+        setup = function(ibl)
             local tty = vim.fn.getenv 'TERM' == 'linux'
             ibl.setup({
                 indent = { char = tty and '|' or nil },
@@ -17,21 +13,21 @@ local packages = {
                         },
                     },
                 }
-            })--]]
+            })
+        end,
+    },
+    {
+        src = 'nvim-treesitter/nvim-treesitter',
+        name = 'nvim-treesitter',
+        setup = function(treesitter)
+            treesitter.install({'kotlin'})
         end,
     },
     {
         src = 'stevearc/oil.nvim',
-        setup = function()
-            local ok, oil = pcall(require, 'oil')
-            if not ok then
-                return
-            end
-            oil.setup({
-                keymaps = {
-                    ['<Leader>y'] = { "actions.yank_entry", mode = "n"},
-                }
-            })
+        name = 'oil',
+        setup = function(oil)
+            oil.setup()
         end,
     }
 }
@@ -48,6 +44,8 @@ for _, package in ipairs(packages) do
         vim.pack.add({package})
     end
     if package.setup then
-        package.setup()
+        local ok, pack = pcall(require, package.name)
+        if not ok then return end
+        package.setup(pack)
     end
 end
