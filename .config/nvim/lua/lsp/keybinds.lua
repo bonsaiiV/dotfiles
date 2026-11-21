@@ -51,6 +51,11 @@ local function all_diagnostics()
                 local buf_line = vim.api.nvim_buf_get_lines(buf, buf_line_nr-1, buf_line_nr, true)
                 local diag_index = string.match(buf_line[1], "%d+")
                 local diag_line_nr = diagnostics[tonumber(diag_index)].lnum + 1
+                local old_buf = vim.api.nvim_win_get_buf(old_win)
+                local line_count = vim.api.nvim_buf_line_count(old_buf)
+                if diag_line_nr > line_count then
+                    diag_line_nr = line_count
+                end
                 vim.api.nvim_win_set_cursor(old_win, {diag_line_nr, 0})
                 vim.api.nvim_win_close(diag_win,false)
             end
