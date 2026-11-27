@@ -5,6 +5,9 @@ opacity = 0.8
 
 [font]
 size = 11.25
+# https://github.com/jesusmgg/comic-shanns-mono/tree/master
+#normal = {family="ComicShannsMono", style= "Regular"}
+normal = {family="AtkynsonMonoNerdFont", style= "Regular"}
 
 [terminal.shell]
 args = ["--login"]
