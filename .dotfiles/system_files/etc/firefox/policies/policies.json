@@ -1,5 +1,7 @@
 {
 	"policies": {
+		"AutofillAddressEnabled": false,
+		"AutofillCreditCardEnabled": false,
 		"AIControls": {
 			"Default": {
 				"Value": "blocked"
@@ -10,6 +12,15 @@
 			"CookiesAndStorage": true,
 			"Cache": true,
 			"FormData": true
+		},
+		"DisableAccounts": true,
+		"EnableTrackingProtection": {
+			"Value": true,
+			"Category": "strict",
+			"BaselineExceptions": true,
+			"Exceptions": [
+				"zoom.us"
+			]
 		},
 		"ExtensionSettings": {
 			"uBlock0@raymondhill.net": {
@@ -30,6 +41,12 @@
 				"default_area": "menupanel",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser@keepassxc.org/latest.xpi"
 			}
+		},
+		"PopupBlocking": {
+			"Allow": [
+				"zoom.us"
+			],
+			"Default": true
 		},
 		"SearchEngines": {
 			"Default": "custom ddg",
