@@ -44,7 +44,14 @@ for _, package in ipairs(packages) do
         vim.pack.add({package})
     end
     if package.setup then
-        local ok, pack = pcall(require, package.name)
+        local name
+        if package.name then
+            name = package.name
+        else
+            name = string.match(package.src, '[^/]+$')
+        end
+        name, _ = string.gsub(name, ".nvim", "")
+        local ok, pack = pcall(require, name)
         if not ok then return end
         package.setup(pack)
     end
