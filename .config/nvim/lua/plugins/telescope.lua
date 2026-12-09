@@ -1,5 +1,6 @@
 return {
     src = 'nvim-telescope/telescope.nvim',
+    name = 'telescope',
     dependencies = {'nvim-lua/plenary.nvim'},
     setup = function()
         local ok, builtin = pcall(require, 'telescope.builtin')
