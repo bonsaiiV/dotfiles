@@ -1,4 +1,4 @@
 function syncmusic
-	rsync -rut "pi:music/" "$HOME/music" 
-	rsync -rut "$HOME/music" "pi:music/"
+	rsync -ruav "pi:music/" "$HOME/music/" 
+	rsync -ruav "$HOME/music/" "pi:music/"
 end
