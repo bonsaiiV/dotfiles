@@ -7,6 +7,7 @@
 !.local/share/
 .local/share/*
 !.local/share/applications/
+.local/share/applications/*
 
 # bash
 !.bash_aliases
