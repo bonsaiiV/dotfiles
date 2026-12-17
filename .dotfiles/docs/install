@@ -1,0 +1,20 @@
+- follow install guide
+- setup luks (name_in_mapper will also be show in fstab):
+cryptsetup luksFormat <device>
+cryptsetup open /dev/<luks_partiton> <name_in_mapper>
+mkfs.btrfs /dev/mapper/<name_in_mapper>
+mount /dev/mapper/<name_in_mapper> /mnt
+btrfs subvolume create /mnt/root
+btrfs subvolume create /mnt/swap
+btrfs subvolume create /mnt/home
+umount /mnt
+mount /dev/mapper/<name_in_mapper> /mnt -o subvol=root
+mount /dev/mapper/<name_in_mapper> /mnt/home -o subvol=home
+mount /dev/mapper/<name_in_mapper> /mnt/swap -o subvol=swap
+btrfs filesystem mkswapfile -s <size_of_ram> /mnt/swap/swapfile
+swapon /mnt/swap/swapfile
+mount /dev/<efi_partition> /mnt/efi
+pacstrap base linux linux-firmware <probably some other stuff>
+genfstab -U /mnt > /mnt/etc/fstab
+lsblk -f (to find UUID of luks partition)
+echo "rd.luks.name=<UUID_of_luks_partition>=root root=/dev/mapper/root rootflags=subvol=root rw" > /etc/kernel/cmdline
