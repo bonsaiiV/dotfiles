@@ -20,7 +20,7 @@ local packages = {
         src = 'nvim-treesitter/nvim-treesitter',
         name = 'nvim-treesitter',
         setup = function(treesitter)
-            treesitter.install({'kotlin'})
+            --treesitter.install({'kotlin'})
         end,
     },
     {
