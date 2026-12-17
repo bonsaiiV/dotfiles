@@ -27,7 +27,7 @@ user_pref("browser.tabs.groups.smart.userEnabled", false);
 user_pref("extensions.ml.enabled", false);
 
 // disable nova design
-user_pref("browser.adoutaddons.novaThemesPickerEnabled", false);
+user_pref("browser.aboutaddons.novaThemesPickerEnabled", false);
 user_pref("browser.newtabpage.activity-stream.nova.enabled", false);
 user_pref("browser.nova.enabled", false);
 user_pref("browser.urlbar.quicksuggest.ampTopPickUseNovaIconsize", false);
