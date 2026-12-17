@@ -1,6 +1,7 @@
 service: NetworkManager
-dateien:
-/usr/local/share/ca-certificates/telesec.crt
-/etc/Networkmanager/system-connections/eduroam.nmconnection
-Einstellungen: Nutzername, Passwort, wlan-interface
-Permissions: 600
+Eduroam Root Cert nach /etc/ca-certificates/trust-source/anchors
+Einstellungen:
+	- Nutzername: smxxxxxxx
+	- Passwort: TU-App
+	- wlan-interface (maybe? (if not set))
+	- anonymous-identity: eduroam@tu-dortmund.de (unter windows: nur eduroam)
