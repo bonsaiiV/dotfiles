@@ -1,15 +1,28 @@
+Most of this is handled in user.js or policies now.
+
+Policies are stored at /etc/firefox/policies/policies.json.
+Checkout about:policies for documententation and debugging of policies
+
+user.js is stored inside the profile folders under .config/mozilla/firefox .
+The function user_pref() allows setting the variables found in about:config.
+
+
 # extensions
 
-- uBlock Origin
+- zotero
+	- currently not installed through policy: somethings broken with that
+- FoxyProxy
+	- setup SOCKS 5 proxy on local host with .ssh/config
+	- not installed through policy: rarely in use
 - NoScript
 	- [*] temporarily set top-level sitez to TRUSTED
+	- not installed through policy: not in use anymore
+- uBlock Origin
 - Vimium C - All By Keyboard
 - KeePassXC-Browser
     - improved detection
-- FoxyProxy
-	- setup SOCKS 5 proxy on local host with .ssh/config
 
-# Einstellungen
+# Settings
 
 ## permissions
 popups
@@ -66,7 +79,7 @@ Documentation on:
 https://firefox-admin-docs.mozilla.org/reference/policies/aicontrols/
 
 			"zotero@chnm.gmu.edu": {
-				//"installation_mode": "force_installed",
+				//"installation_mode": "normal_installed",
 				//"private_browsing": true,
 				//"default_area": "navbar",
 				//"install_url": "https://download.zotero.org/connector/firefox/release/Zotero_Connector-latest.xpi"
