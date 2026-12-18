@@ -19,32 +19,36 @@
 			"Category": "strict",
 			"BaselineExceptions": true,
 			"Exceptions": [
-				"zoom.us"
+				"https://zoom.us"
 			]
 		},
 		"ExtensionSettings": {
 			"uBlock0@raymondhill.net": {
-				"installation_mode": "force_installed",
+				"installation_mode": "normal_installed",
 				"private_browsing": true,
 				"default_area": "navbar",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi"
 			},
 			"vimium-c@gdh1995.cn": {
-				"installation_mode": "force_installed",
+				"installation_mode": "normal_installed",
 				"private_browsing": true,
 				"default_area": "menupanel",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/vimium-c@gdh1995.cn/latest.xpi"
 			},
 			"keepassxc-browser@keepassxc.org": {
-				"installation_mode": "force_installed",
+				"installation_mode": "normal_installed",
 				"private_browsing": true,
 				"default_area": "menupanel",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser@keepassxc.org/latest.xpi"
+			},
+			"Purple Night": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/file/3620954/purple_night_theme-1.0.xpi"
 			}
 		},
 		"PopupBlocking": {
 			"Allow": [
-				"zoom.us"
+				"https://app.zoom.us"
 			],
 			"Default": true
 		},
