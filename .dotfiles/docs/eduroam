@@ -1,7 +1,9 @@
 service: NetworkManager
 Eduroam Root Cert nach /etc/ca-certificates/trust-source/anchors
 Einstellungen:
-	- Nutzername: smxxxxxxx
-	- Passwort: TU-App
 	- wlan-interface (maybe? (if not set))
-	- anonymous-identity: eduroam@tu-dortmund.de (unter windows: nur eduroam)
+	- security: wpa2 enterprise + peap
+		- anonymous-identity: eduroam@tu-dortmund.de (unter windows: nur eduroam)
+		- domain: radius.tu-dortmund.de
+	- Nutzername: smxxxxxxx@tu-dortmund.de
+	- Passwort: TU-App
