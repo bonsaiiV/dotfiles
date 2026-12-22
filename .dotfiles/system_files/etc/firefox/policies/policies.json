@@ -41,14 +41,14 @@
 				"default_area": "menupanel",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser@keepassxc.org/latest.xpi"
 			},
-			"Purple Night": {
+			"{4634d9ed-e1f8-4a04-81ee-9425b66e1642}": {
 				"installation_mode": "normal_installed",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/file/3620954/purple_night_theme-1.0.xpi"
 			}
 		},
 		"PopupBlocking": {
 			"Allow": [
-				"https://app.zoom.us"
+				"https://zoom.us"
 			],
 			"Default": true
 		},
