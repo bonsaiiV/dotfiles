@@ -25,6 +25,9 @@ function shaz-info -d 'add metadata to mp3 through shazam'
 		set -ql response
 		or continue
 		set genre "$(echo $response | jq ".[\"track\"][\"genres\"][\"primary\"]" -r)"
+		if [ "$genre" = "J-Pop" ];
+			set genre JPop
+		end
 		set title "$(echo $response | jq ".[\"track\"][\"title\"]" -r)"
 		set artist "$(echo $response | jq ".[\"track\"][\"subtitle\"]" -r)"
 
